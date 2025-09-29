@@ -1,0 +1,59 @@
+body{
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: linear-gradient(180deg, #ffe6f0 0%, #fff 100%);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+.container{
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+.card{
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+label{
+  display: block;
+  margin: 10px 0;
+}
+input{
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #ffb6c1;
+  border-radius: 12px;
+}
+button, .actions a{
+  padding: 10px 20px;
+  background: #ff80ab;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+button:hover, .actions a:hover{
+  background: #f06292;
+}
+button:disabled{
+  background: #ffcdd2;
+}
+p.hint, p.note, p.final-text, p.message{
+  margin-top: 15px;
+}
+p.final-text{
+  font-size: 1.3em;
+  color: #d81b60;
+  font-weight: bold;
+}
+img.photo{
+  margin-top: 20px;
+  max-width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}

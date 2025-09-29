@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Completar Frase</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container card">
+    <h1>Complete a frase</h1>
+    <p class="hint">E então disse o gatinho para o ursinho:</p>
+    <p class="hint">Preencha exatamente as palavras abaixo e clique em <strong>Enviar</strong>.</p>
+
+    <form id="frasesForm" onsubmit="return handleSubmit(event)" novalidate>
+      <label>
+        Minha vida, <input id="f1" name="f1" autocomplete="off" placeholder="______" />
+      </label>
+
+      <label>
+        Minha vida, <input id="f2" name="f2" autocomplete="off" placeholder="______" />
+      </label>
+
+      <div class="actions">
+        <button id="submitBtn" type="submit" disabled>Enviar</button>
+      </div>
+
+      <p id="msg" class="msg"></p>
+    </form>
+
+    <p class="note">Dica: as respostas corretas são sensíveis a espaços, mas não a maiúsculas.</p>
+  </main>
+
+<script>
+const correct1 = "bonito";
+const correct2 = "ursinho";
+
+const input1 = document.getElementById('f1');
+const input2 = document.getElementById('f2');
+const btn = document.getElementById('submitBtn');
+const msg = document.getElementById('msg');
+
+function normalize(s){
+  return s.trim().replace(/\s+/g,' ');
+}
+
+function updateButton(){
+  btn.disabled = !(input1.value.trim().length && input2.value.trim().length);
+  msg.textContent = '';
+}
+
+input1.addEventListener('input', updateButton);
+input2.addEventListener('input', updateButton);
+
+function handleSubmit(e){
+  e.preventDefault();
+  const a = normalize(input1.value);
+  const b = normalize(input2.value);
+
+  if (a.toLowerCase() === correct1 && b.toLowerCase() === correct2){
+    window.location.href = 'segunda.html';
+    return true;
+  } else {
+    msg.textContent = 'Resposta incorreta. Tente novamente.';
+    msg.style.color = '#c94a4a';
+    return false;
+  }
+}
+</script>
+</body>
+</html>
